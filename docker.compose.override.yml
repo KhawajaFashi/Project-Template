@@ -1,0 +1,14 @@
+# Override file for development (auto-loaded by Docker Compose)
+# This file overrides settings in docker-compose.server.yml for development
+
+version: '3.8'
+
+services:
+  api-server:
+    environment:
+      NODE_ENV: development
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "3000:8080"
