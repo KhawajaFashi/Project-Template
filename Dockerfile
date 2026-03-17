@@ -2,9 +2,9 @@ FROM node:22-bookworm-slim AS builder
 
 WORKDIR /app
 
-COPY package.json ./
+COPY package.json package-lock.json ./
 
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 
 FROM node:22-bookworm-slim AS runner
