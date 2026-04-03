@@ -30,7 +30,8 @@ export const todoRouter = router({
             })
         )
         .output(z.object({ todo: todoModel }))
-        .mutation(({ input }) => {
+        .mutation((req) => {
+            const { input, ctx } = req;
             const newTodo = { ...input, id: Date.now().toString(), completed: false };
             todos.push(newTodo);
             return { todo: newTodo };
